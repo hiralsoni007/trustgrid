@@ -1,0 +1,255 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b1120;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 40px;
+  text-align: center;
+}
+
+/* TITLE */
+.title {
+  font-size: 52px;
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-bottom: 30px;
+}
+
+/* BUTTON */
+.simulate-btn {
+  background: #0891b2;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-bottom: 40px;
+}
+
+.simulate-btn:hover {
+  background: #0ea5e9;
+  transform: scale(1.05);
+}
+
+/* NETWORK */
+.network {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* BASE BOX */
+.bank,
+.trustgrid {
+  width: 250px;
+  height: 160px;
+  background: #111827;
+  border: 2px solid #334155;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: 0.4s;
+}
+
+/* 🟢 BANK A - GREEN PULSE */
+.bank.active {
+  border-color: #22c55e;
+  box-shadow: 0 0 20px #22c55e;
+  animation: greenPulse 1.5s infinite;
+}
+
+/* 🔵 TRUSTGRID - BLUE AI PULSE */
+.trustgrid.active {
+  border-color: #38bdf8;
+  box-shadow: 0 0 25px #38bdf8;
+  animation: bluePulse 1.2s infinite;
+}
+
+/* 🔴 BANK B - RISK GLOW */
+.bank:nth-of-type(3).active {
+  border-color: #ef4444;
+  box-shadow: 0 0 25px #ef4444;
+  animation: redPulse 1.5s infinite;
+}
+
+/* GREEN PULSE */
+@keyframes greenPulse {
+  0% {
+    box-shadow: 0 0 5px #22c55e;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 25px #22c55e;
+    transform: scale(1.04);
+  }
+  100% {
+    box-shadow: 0 0 5px #22c55e;
+    transform: scale(1);
+  }
+}
+
+/* BLUE PULSE (AI CORE FEEL) */
+@keyframes bluePulse {
+  0% {
+    box-shadow: 0 0 5px #38bdf8;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 35px #38bdf8;
+    transform: scale(1.05);
+  }
+  100% {
+    box-shadow: 0 0 5px #38bdf8;
+    transform: scale(1);
+  }
+}
+
+/* RED PULSE */
+@keyframes redPulse {
+  0% {
+    box-shadow: 0 0 5px #ef4444;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 30px #ef4444;
+    transform: scale(1.04);
+  }
+  100% {
+    box-shadow: 0 0 5px #ef4444;
+    transform: scale(1);
+  }
+}
+
+/* CONNECTOR */
+.connector {
+  width: 120px;
+  height: 6px;
+  background: #1e293b;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* MOVING SIGNAL */
+.signal {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  position: absolute;
+  top: -6px;
+  background: #22c55e;
+  animation: move 1s linear infinite;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+@keyframes move {
+  from {
+    left: -20px;
+  }
+  to {
+    left: 120px;
+  }
+}
+
+/* DASHBOARD */
+.dashboard {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.score-card {
+  background: #111827;
+  border: 1px solid #334155;
+  padding: 20px;
+  border-radius: 15px;
+  width: 220px;
+}
+
+.score {
+  font-size: 40px;
+  color: #22c55e;
+  margin: 10px 0;
+}
+
+/* STATUS */
+.status {
+  margin-top: 30px;
+  font-size: 18px;
+  color: #e2e8f0;
+}
+
+/* LOG PANEL */
+.log-panel {
+  margin-top: 30px;
+  background: #111827;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+.log-item {
+  padding: 8px;
+  border-bottom: 1px solid #1e293b;
+  color: #94a3b8;
+}
+
+/* ALERT */
+.alert {
+  margin-top: 30px;
+  background: #7f1d1d;
+  border: 1px solid #ef4444;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .network {
+    flex-direction: column;
+  }
+
+  .connector {
+    width: 6px;
+    height: 100px;
+  }
+
+  .signal {
+    top: 0;
+    left: -7px;
+    animation: moveVertical 1s linear infinite;
+  }
+
+  @keyframes moveVertical {
+    from {
+      top: -20px;
+    }
+    to {
+      top: 100px;
+    }
+  }
+}
